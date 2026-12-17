@@ -1,473 +1,112 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corporate Conveyance Voucher</title>
-    
-    <!-- Professional Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
-    
-    <!-- html2canvas for high-quality PNG export -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-    
-    <style>
-        :root {
-            --primary: #0f172a; /* Deep Slate */
-            --primary-light: #1e293b;
-            --text-dark: #1f2937;
-            --text-muted: #4b5563;
-            --border: #d1d5db;
-            --border-light: #e5e7eb;
-            --bg-subtle: #f9fafb;
-            --bg-hover: #f3f4f6;
-        }
-
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-        }
-
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #e2e8f0;
-            color: var(--text-dark);
-            padding: 40px 20px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        /* Action Buttons (Not part of the document) */
-        .toolbar {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-            width: 100%;
-            max-width: 900px;
-            justify-content: flex-end;
-        }
-
-        button {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            font-size: 14px;
-            font-weight: 500;
-            font-family: 'Inter', sans-serif;
-            cursor: pointer;
-            border-radius: 4px;
-            transition: all 0.2s;
-        }
-
-        .btn-outline {
-            background: white;
-            border: 1px solid var(--border);
-            color: var(--text-dark);
-        }
-        .btn-outline:hover { background: var(--bg-hover); }
-
-        .btn-solid {
-            background: var(--primary);
-            border: 1px solid var(--primary);
-            color: white;
-        }
-        .btn-solid:hover { background: var(--primary-light); }
-
-        /* Document Paper */
-        .paper {
-            background: white;
-            width: 100%;
-            max-width: 950px;
-            padding: 60px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
-            position: relative;
-            /* Optional: A subtle double border for a classic certificate/voucher feel */
-            border: 1px solid var(--border);
-        }
-
-        /* Letterhead */
-        .letterhead {
-            text-align: center;
-            border-bottom: 2px solid var(--primary);
-            padding-bottom: 20px;
-            margin-bottom: 30px;
-        }
-
-        .company-name {
-            font-family: 'Lora', serif;
-            font-size: 26px;
-            font-weight: 700;
-            color: var(--primary);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        .company-address {
-            font-size: 12px;
-            color: var(--text-muted);
-            margin-top: 5px;
-            letter-spacing: 0.5px;
-        }
-
-        .document-title {
-            font-size: 18px;
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-top: 15px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-        }
-
-        /* Meta Information (Top Section) */
-        .meta-section {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 25px;
-            font-size: 14px;
-        }
-
-        .meta-left, .meta-right {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-        }
-
-        .meta-row {
-            display: flex;
-            align-items: flex-end;
-        }
-
-        .label {
-            font-weight: 600;
-            color: var(--text-muted);
-            width: 130px;
-            font-size: 13px;
-            text-transform: uppercase;
-        }
-
-        /* Editable fields styling */
-        [contenteditable="true"] {
-            outline: none;
-            border-bottom: 1px solid transparent;
-            transition: all 0.2s;
-            padding: 2px 4px;
-            border-radius: 2px;
-        }
-
-        [contenteditable="true"]:hover {
-            background-color: var(--bg-hover);
-            border-bottom: 1px dashed var(--text-muted);
-            cursor: text;
-        }
-
-        [contenteditable="true"]:focus {
-            background-color: var(--bg-subtle);
-            border-bottom: 1px solid var(--primary);
-            box-shadow: 0 2px 0 0 rgba(15, 23, 42, 0.1);
-        }
-
-        /* Formal Table Design */
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: 14px;
-            margin-bottom: 20px;
-        }
-
-        th {
-            background-color: var(--bg-subtle);
-            color: var(--text-dark);
-            font-weight: 600;
-            font-size: 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            padding: 12px 10px;
-            border-top: 1px solid var(--border);
-            border-bottom: 1px solid var(--border);
-            text-align: left;
-        }
-
-        td {
-            padding: 12px 10px;
-            border-bottom: 1px solid var(--border-light);
-            vertical-align: middle;
-        }
-
-        tr:last-child td {
-            border-bottom: 1px solid var(--border);
-        }
-
-        .text-center { text-align: center; }
-        .text-right { text-align: right; }
-
-        /* Totals Area */
-        .totals-area {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 50px;
-            font-size: 14px;
-        }
-
-        .amount-in-words {
-            width: 60%;
-            padding-top: 10px;
-            font-size: 13px;
-        }
-
-        .amount-in-words .words {
-            font-style: italic;
-            font-weight: 500;
-            color: var(--text-dark);
-            border-bottom: 1px solid var(--border-light);
-            display: inline-block;
-            min-width: 200px;
-        }
-
-        .grand-total-box {
-            width: 35%;
-            border: 1px solid var(--border);
-            background: var(--bg-subtle);
-        }
-
-        .grand-total-row {
-            display: flex;
-            justify-content: space-between;
-            padding: 12px 15px;
-            border-bottom: 1px solid var(--border);
-        }
-
-        .grand-total-row:last-child {
-            border-bottom: none;
-            background: var(--primary);
-            color: white;
-            font-weight: 700;
-            font-size: 16px;
-        }
-
-        /* Signature Block */
-        .signature-section {
-            display: grid;
-            grid-template-columns: 1fr 1fr 1fr;
-            gap: 40px;
-            margin-top: 40px;
-            padding-top: 20px;
-        }
-
-        .sig-block {
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            justify-content: flex-end;
-            height: 90px;
-        }
-
-        .sig-line {
-            border-top: 1px solid var(--text-dark);
-            margin-bottom: 5px;
-            padding-top: 5px;
-            font-weight: 600;
-            font-size: 12px;
-            color: var(--text-dark);
-        }
-
-        .sig-title {
-            font-size: 11px;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-
-        .sig-meta {
-            font-size: 10px;
-            color: var(--text-muted);
-            margin-top: 3px;
-            display: flex;
-            justify-content: space-between;
-            padding: 0 10px;
-        }
-
-    </style>
-</head>
-<body>
-
-    <!-- Toolbar (Excluded from PNG) -->
-    <div class="toolbar">
-        <button class="btn-outline" onclick="addRow()">
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-            Add Row
-        </button>
-        <button class="btn-solid" onclick="downloadAsPNG()">
-            <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
-            Save as PNG
-        </button>
-    </div>
-
-    <!-- Main Document Area -->
-    <div class="paper" id="voucher-document">
-        
-        <!-- Letterhead -->
-        <div class="letterhead">
-            <div class="company-name" contenteditable="true">Your Company Name Ltd.</div>
-            <div class="company-address" contenteditable="true">123 Corporate Avenue, Business District, Dhaka-1200 | Phone: +880 1234 567890</div>
-            <div class="document-title">Conveyance Voucher</div>
-        </div>
-
-        <!-- Meta Info -->
-        <div class="meta-section">
-            <div class="meta-left">
-                <div class="meta-row"><span class="label">Employee Name :</span> <span contenteditable="true">Sishir Halder, Nion Sikder</span></div>
-                <div class="meta-row"><span class="label">Designation :</span> <span contenteditable="true">Shop Incharge & Shop Executive</span></div>
-                <div class="meta-row"><span class="label">Department :</span> <span contenteditable="true">Operation</span></div>
-            </div>
-            <div class="meta-right">
-                <div class="meta-row"><span class="label">Voucher No :</span> <span contenteditable="true">CV-2026-10-0041</span></div>
-                <div class="meta-row"><span class="label">Employee ID :</span> <span contenteditable="true">0441, 0937</span></div>
-                <div class="meta-row"><span class="label">Date :</span> <span contenteditable="true">25/10/2026</span></div>
-            </div>
-        </div>
-
-        <!-- Data Table -->
-        <table id="voucher-table">
-            <thead>
-                <tr>
-                    <th style="width: 12%; text-align: center;">Date</th>
-                    <th style="width: 18%;">From</th>
-                    <th style="width: 18%;">To</th>
-                    <th style="width: 32%;">Purpose / Remarks</th>
-                    <th style="width: 10%; text-align: center;">Mode</th>
-                    <th style="width: 10%; text-align: right;">Amount (TK)</th>
-                </tr>
-            </thead>
-            <tbody id="table-body">
-                <tr>
-                    <td contenteditable="true" class="text-center">24/10/2026</td>
-                    <td contenteditable="true">Liz</td>
-                    <td contenteditable="true">Essential Clothing Ltd.</td>
-                    <td contenteditable="true">Visited Essential Clothing Ltd. to support duty</td>
-                    <td contenteditable="true" class="text-center">Auto</td>
-                    <td contenteditable="true" class="text-right amount-input">120</td>
-                </tr>
-                <tr>
-                    <td contenteditable="true" class="text-center">24/10/2026</td>
-                    <td contenteditable="true">Essential Clothing Ltd.</td>
-                    <td contenteditable="true">Liz</td>
-                    <td contenteditable="true">Visited Essential Clothing Ltd. to support duty</td>
-                    <td contenteditable="true" class="text-center">Auto</td>
-                    <td contenteditable="true" class="text-right amount-input">120</td>
-                </tr>
-            </tbody>
-        </table>
-
-        <!-- Totals Section -->
-        <div class="totals-area">
-            <div class="amount-in-words">
-                <span class="label" style="display:block; margin-bottom:5px; width:auto;">Amount in Words:</span>
-                <span class="words" contenteditable="true">Two hundred forty Taka only</span>
-            </div>
-            
-            <div class="grand-total-box">
-                <div class="grand-total-row">
-                    <span>Sub Total</span>
-                    <span id="sub-total">240.00</span>
-                </div>
-                <div class="grand-total-row">
-                    <span>Grand Total</span>
-                    <span><span id="grand-total">240.00</span> BDT</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Formal Signatures -->
-        <div class="signature-section">
-            <div class="sig-block">
-                <div class="sig-line" contenteditable="true">Sishir Halder, Nion Sikder</div>
-                <div class="sig-title">Claimant Signature</div>
-                <div class="sig-meta"><span>Date: _________</span></div>
-            </div>
-            <div class="sig-block">
-                <div class="sig-line" contenteditable="true"></div>
-                <div class="sig-title">Checked By (Finance)</div>
-                <div class="sig-meta"><span>Date: _________</span></div>
-            </div>
-            <div class="sig-block">
-                <div class="sig-line" contenteditable="true"></div>
-                <div class="sig-title">Approved By (N+1)</div>
-                <div class="sig-meta"><span>Date: _________</span></div>
-            </div>
-        </div>
-
-    </div>
-
-    <script>
-        // Calculate Totals
-        function calculateTotal() {
-            const amounts = document.querySelectorAll('.amount-input');
-            let total = 0;
-            
-            amounts.forEach(cell => {
-                // Remove commas if user types them
-                const rawValue = cell.innerText.replace(/,/g, '').trim();
-                const val = parseFloat(rawValue) || 0;
-                total += val;
-            });
-            
-            // Format numbers with 2 decimal places (standard financial format)
-            const formattedTotal = total.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-            
-            document.getElementById('sub-total').innerText = formattedTotal;
-            document.getElementById('grand-total').innerText = formattedTotal;
-        }
-
-        // Add new row
-        function addRow() {
-            const tbody = document.getElementById('table-body');
-            const newRow = document.createElement('tr');
-            
-            newRow.innerHTML = `
-                <td contenteditable="true" class="text-center"></td>
-                <td contenteditable="true"></td>
-                <td contenteditable="true"></td>
-                <td contenteditable="true"></td>
-                <td contenteditable="true" class="text-center"></td>
-                <td contenteditable="true" class="text-right amount-input">0</td>
-            `;
-            
-            tbody.appendChild(newRow);
-            calculateTotal(); 
-        }
-
-        // Recalculate on input
-        document.getElementById('table-body').addEventListener('input', calculateTotal);
-
-        // Download PNG with High Quality
-        function downloadAsPNG() {
-            const doc = document.getElementById('voucher-document');
-            
-            // Remove focus from any cell so the blue highlight doesn't show in the image
-            if (document.activeElement) {
-                document.activeElement.blur();
-            }
-
-            // html2canvas configurations
-            html2canvas(doc, {
-                scale: 3, // High resolution
-                useCORS: true,
-                backgroundColor: "#ffffff",
-                windowWidth: 1000,
-                logging: false
-            }).then(canvas => {
-                const link = document.createElement('a');
-                link.download = 'Conveyance_Voucher_Oct_2026.png';
-                link.href = canvas.toDataURL('image/png', 1.0);
-                link.click();
-            });
-        }
-    </script>
-</body>
-</html>
+<html lang="bn"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>পুরনো ক্যামেরা</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;color:#fff;font:600 14px 'Hind Siliguri',sans-serif;overflow:hidden}
+canvas{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;touch-action:none}
+.top,.bottom{position:fixed;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;z-index:2}
+.top{top:env(safe-area-inset-top);background:linear-gradient(#0009,transparent)}
+.bottom{bottom:0;flex-direction:column;gap:12px;padding-bottom:calc(14px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#000a)}
+button{font:inherit;color:#fff;background:#ffffff26;border:0;border-radius:30px;padding:9px 16px;min-height:42px;backdrop-filter:blur(8px)}
+button.on{background:#fff;color:#000}
+.chips{display:flex;gap:8px;overflow-x:auto;width:100%;padding:2px 0;scrollbar-width:none}
+.chips button{flex:0 0 auto}
+.row{display:flex;align-items:center;justify-content:space-around;width:100%}
+#shot{width:78px;height:78px;border-radius:50%;border:5px solid #fff;background:#ffffff40;padding:0}
+#shot.rec{background:#e33;border-color:#fff}
+#flip{width:54px;height:54px;padding:0;font-size:22px}
+#modes{display:flex;gap:4px}
+#name{text-shadow:0 1px 6px #000}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;transition:opacity .25s;z-index:3}
+#start{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center;background:radial-gradient(circle at 30% 20%,#6d46e0,transparent 50%),radial-gradient(circle at 80% 85%,#d9467f,transparent 50%),#0b0914;padding:24px}
+#start button{background:#fff;color:#000;padding:14px 40px;font-size:17px}
+[hidden]{display:none!important}
+</style></head><body>
+<canvas id="v"></canvas><div id="flash"></div>
+<div id="start"><div style="font-size:60px">📷</div><div style="font-size:26px">পুরনো ক্যামেরা</div><p id="err">লাইভ ফিল্টারে ছবি ও ভিডিও তুলুন</p><button id="go">ক্যামেরা চালু করুন</button></div>
+<div class="top"><span id="name"></span><span id="timer"></span><span id="saved"></span></div>
+<div class="bottom">
+  <div class="chips" id="chips"></div>
+  <div class="row"><div id="modes"><button class="on" id="mp">ছবি</button><button id="mv">ভিডিও</button></div><button id="shot" aria-label="তুলুন"></button><button id="flip" aria-label="ক্যামেরা বদলান">⟲</button></div>
+</div>
+<script>
+const $=i=>document.getElementById(i);
+const F=[['সোনালি স্মৃতি',.8,1.05,.02,1.12,1.02,.85,.06],['সেপিয়া',0,1.1,0,1.18,.98,.74,.05],['সাদা-কালো',0,1.3,0,1,1,1,.03],['৭০ দশক',1.15,.95,.02,1.15,1,.8,.1],['VHS ৯০',1.3,.92,.02,1.02,.97,1.12,.08],['কোডাক',1.2,1.08,.01,1.1,1.03,.9,.03],['পোলারয়েড',.9,.9,.05,1.07,1.02,.95,.13],['নীল রাত',.7,1.15,-.05,.78,.92,1.25,.03],['সিনেমাটিক',1.05,1.22,-.02,1.08,1,.95,0],['নোয়ার',0,1.6,-.05,1,1,1,0],['আসল',1,1,0,1,1,1,0],['গোল্ডেন আওয়ার',1.25,1.06,0.03,1.25,1.0,0.7,0.04],['ম্যাগাজিন',1.1,1.25,0,1.04,1,0.97,0.02],['ট্রপিক',1.5,1.08,0.02,1.05,1.08,0.9,0.02],['টেকনিকালার',1.6,1.12,0,1.1,1,0.9,0.02],['সিলভার',0,1.15,0.04,0.96,1,1.06,0.08],['কফি',0.5,1.1,-0.02,1.2,1,0.78,0.08],['ল্যাভেন্ডার',0.9,0.95,0.04,1.05,0.95,1.15,0.1],['মিডনাইট',0.6,1.25,-0.08,0.8,0.9,1.2,0.05],];
+const cv=$('v'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true}),vid=document.createElement('video');
+vid.playsInline=true;vid.muted=true;
+let cur=0,facing='environment',mode='photo',stream,rec,recStart;
+const vs='attribute vec2 p;varying vec2 u;void main(){u=p*.5+.5;gl_Position=vec4(p,0,1);}';
+const fs=`precision mediump float;varying vec2 u;uniform sampler2D t;uniform float sat,con,bri,fade,time,vhs,mir;uniform vec3 tint;
+float rnd(vec2 c){return fract(sin(dot(c,vec2(12.9898,78.233)))*43758.5453);}
+void main(){vec2 q=u;if(mir>.5)q.x=1.-q.x;
+q.x+=vhs*sin(q.y*90.+time*8.)*.0012;
+vec3 o=texture2D(t,q).rgb,c=o;
+c.r=mix(c.r,texture2D(t,q+vec2(.004,0)).r,vhs);c.b=mix(c.b,texture2D(t,q-vec2(.004,0)).b,vhs);
+float l=dot(c,vec3(.299,.587,.114));c=mix(vec3(l),c,sat);c=(c-.5)*con+.5+bri;c*=tint;c=c*(1.-fade)+fade;
+c+=(rnd(u+fract(floor(time*18.)*.137))-.5)*.1;
+c*=1.-.4*smoothstep(.3,.8,distance(u,vec2(.5)));
+c*=1.-vhs*.08*step(.5,fract(u.y*240.));
+gl_FragColor=vec4(c,1);}`;
+const prog=gl.createProgram();
+for(const [ty,src] of [[gl.VERTEX_SHADER,vs],[gl.FRAGMENT_SHADER,fs]]){const sh=gl.createShader(ty);gl.shaderSource(sh,src);gl.compileShader(sh);gl.attachShader(prog,sh)}
+gl.linkProgram(prog);gl.useProgram(prog);
+gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+for(const k of ['WRAP_S','WRAP_T'])gl.texParameteri(gl.TEXTURE_2D,gl['TEXTURE_'+k],gl.CLAMP_TO_EDGE);
+gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+const set=(n,v)=>gl.uniform1f(gl.getUniformLocation(prog,n),v);
+function draw(now){
+  requestAnimationFrame(draw);
+  if(vid.readyState<2)return;
+  if(cv.width!==vid.videoWidth){cv.width=vid.videoWidth;cv.height=vid.videoHeight;gl.viewport(0,0,cv.width,cv.height)}
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vid);
+  const [,sat,con,bri,r,g,b,fade]=F[cur];
+  Object.entries({sat,con,bri,fade,time:now/1000,vhs:cur===4?1:0,mir:facing==='user'?1:0}).forEach(([k,v])=>set(k,v));
+  gl.uniform3f(gl.getUniformLocation(prog,'tint'),r,g,b);
+  gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
+  if(rec)$('timer').textContent='● '+((performance.now()-recStart)/1000).toFixed(0)+'s';
+}
+requestAnimationFrame(draw);
+F.forEach((f,i)=>{const b=document.createElement('button');b.textContent=f[0];b.onclick=()=>pick(i);$('chips').append(b)});
+function pick(i){
+  cur=(i+F.length)%F.length;$('name').textContent=F[cur][0];
+  [...$('chips').children].forEach((b,j)=>b.classList.toggle('on',j===cur));
+  $('chips').children[cur].scrollIntoView({inline:'center',block:'nearest'});
+}
+pick(0);
+async function open(){
+  stream?.getTracks().forEach(t=>t.stop());
+  const video={facingMode:facing,width:{ideal:1280},height:{ideal:1280}};
+  try{stream=await navigator.mediaDevices.getUserMedia({video,audio:true})}
+  catch(e){stream=await navigator.mediaDevices.getUserMedia({video})}
+  vid.srcObject=stream;await vid.play();
+}
+$('go').onclick=async()=>{
+  try{await open();$('start').hidden=true}
+  catch(e){$('err').textContent='ক্যামেরা চালু হয়নি। অনুমতি দিন, আর অ্যাপটি https লিংক থেকে খুলুন।'}
+};
+$('flip').onclick=()=>{if(rec)return;facing=facing==='user'?'environment':'user';open()};
+$('mp').onclick=()=>setMode('photo');$('mv').onclick=()=>setMode('video');
+function setMode(m){if(rec)return;mode=m;$('mp').classList.toggle('on',m==='photo');$('mv').classList.toggle('on',m==='video')}
+const save=(blob,name)=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();$('saved').textContent='সেভ হয়েছে ✓';setTimeout(()=>$('saved').textContent='',2000)};
+$('shot').onclick=()=>{
+  if(mode==='photo'){
+    $('flash').style.opacity=.9;setTimeout(()=>$('flash').style.opacity=0,120);
+    cv.toBlob(b=>save(b,'vintage-photo.png'));
+  }else if(!rec){
+    const type=['video/mp4','video/webm;codecs=vp9,opus','video/webm'].find(t=>MediaRecorder.isTypeSupported(t)),parts=[];
+    const out=new MediaStream([...cv.captureStream(30).getTracks(),...stream.getAudioTracks()]);
+    rec=new MediaRecorder(out,{mimeType:type,videoBitsPerSecond:6e6});recStart=performance.now();
+    rec.ondataavailable=e=>parts.push(e.data);
+    rec.onstop=()=>{rec=null;$('shot').classList.remove('rec');$('timer').textContent='';save(new Blob(parts,{type}),'vintage-video.'+(type.includes('mp4')?'mp4':'webm'))};
+    rec.start();$('shot').classList.add('rec');
+  }else rec.stop();
+};
+let sx;cv.onpointerdown=e=>sx=e.clientX;
+cv.onpointerup=e=>{const d=e.clientX-sx;if(Math.abs(d)>50)pick(cur+(d<0?1:-1))};
+</script></body></html>
