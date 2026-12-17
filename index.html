@@ -46,7 +46,7 @@ label{display:block;margin-bottom:6px}
 input[type=range]{width:100%;height:28px;accent-color:var(--accent)}
 input[type=text],select{width:100%;min-height:42px;padding:8px;border-radius:8px;border:0;background:var(--soft);color:var(--ink);font:16px 'Hind Siliguri',sans-serif}
 input[type=checkbox]{width:18px;height:18px;vertical-align:middle;accent-color:var(--accent)}
-nav{display:grid;grid-template-columns:repeat(6,1fr);padding:4px;border-top:1px solid var(--soft)}
+nav{display:grid;grid-template-columns:repeat(7,1fr);padding:4px;border-top:1px solid var(--soft)}
 nav button{flex-direction:column;gap:0;background:none;color:#d4d4d8;padding:3px 0;font-size:10px;min-width:0}
 nav button span{font-size:19px;filter:grayscale(1) brightness(1.6)}
 nav button.on{background:none;color:var(--accent)}
@@ -121,8 +121,12 @@ header h1{font-size:22px;white-space:nowrap}
 header button,header .file{padding:6px 9px}
 #camframe{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:15;background:#000}
 #camhome{position:fixed;left:50%;bottom:14%;transform:translateX(-50%);z-index:10;padding:12px 28px;font-size:16px}
-#drop[style*="none"]+#camhome{display:none}
+#drop[style*="none"]~#camhome{display:none}
 #back{position:static}
+#tpl{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#tpl button{flex-direction:column;height:84px;font-size:11px;color:#fff;text-shadow:0 1px 4px #0008;border-radius:14px;line-height:1.2;text-align:center}
+#autotpl{width:100%;margin:0 0 10px;min-height:44px}
+nav button{font-size:9px}
 </style>
 </head>
 <body>
@@ -145,7 +149,8 @@ header button,header .file{padding:6px 9px}
 <div id="trim"><div id="sel"><b id="hl">‹</b><b id="hr">›</b></div></div>
 <div class="tools"><button id="split">✂️ ভাগ</button><button id="copy">⧉ কপি</button><button id="left">◀ সরান</button><button id="right">সরান ▶</button><button id="remove">🗑 মুছুন</button></div>
 <div class="panel">
-  <section data-tab><div class="filters" id="styles"></div><div class="filters" id="filters"></div><button class="main" id="auto" disabled>✨ অটো সুন্দর করুন</button></section>
+  <section data-tab><button class="main" id="autotpl">✨ অটো টেমপ্লেট</button><div id="tpl"></div></section>
+  <section data-tab hidden><div class="filters" id="styles"></div><div class="filters" id="filters"></div><button class="main" id="auto" disabled>✨ অটো সুন্দর করুন</button></section>
   <section data-tab hidden><div id="effects"></div></section>
   <section data-tab id="sliders" hidden><label>আগে / পরে<input type="range" id="wipe" value="0"></label><button id="keep">💾 আমার লুক সেভ</button><button id="mine">⭐ আমার লুক লাগান</button></section>
   <section data-tab hidden>
@@ -173,7 +178,7 @@ header button,header .file{padding:6px 9px}
     <button id="snap">📸 ছবি তুলে রাখুন</button>
   </section>
 </div>
-<nav><button class=on><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>ফিল্টার</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>ইফেক্ট</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>সাজান</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8L20 18M8.500 16L20 6"/></svg>কাটুন</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>লেখা</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/></svg>প্রো</button></nav>
+<nav><button class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.500"/><rect x="13" y="4" width="7" height="7" rx="1.500"/><rect x="4" y="13" width="7" height="7" rx="1.500"/><rect x="13" y="13" width="7" height="7" rx="1.500"/></svg>টেমপ্লেট</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="6"/><circle cx="15" cy="15" r="6"/></svg>ফিল্টার</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 7 7 2-7 2-2 7-2-7-7-2 7-2z"/></svg>ইফেক্ট</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 17h16M9 4v6M15 14v6"/></svg>সাজান</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M8.500 8L20 18M8.500 16L20 6"/></svg>কাটুন</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14M12 6v13M9 19h6"/></svg>লেখা</button><button><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l4 4 4-7 4 7 4-4-2 11H6z"/></svg>প্রো</button></nav>
 <script type="text/plain" id="camsrc"><!DOCTYPE html>
 <html lang="bn"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -544,6 +549,49 @@ const big=on=>{
 $('full').onclick=()=>big(true);
 $('exit').onclick=()=>big(false);
 document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)document.body.classList.remove('big')});
+// টেমপ্লেট: [নাম, আইকন, গ্রেডিয়েন্ট, ফিল্টার, ইফেক্ট, REC, রেশিও, ব্যাকগ্রাউন্ড, টাইটেল, স্টিকার, ট্রানজিশন, [grain,vignette,scratch,leak]]
+const templates=[
+['রেট্রো ভ্লগ','🛼','#ff8a3d,#d93a8c',3,[],1,'0.5625','fill','আমার একটি দিন',[],'0,0,0',[40,40,20,30]],
+['ড্রিম মেমোরি','🌸','#ff9ad5,#8b6cff',11,['glow','dust'],0,'0.8','blur','স্মৃতি',['🌸','🦋'],'255,255,255',[20,35,5,40]],
+['ক্যামকর্ডার ৯৯','📼','#2d3a8c,#0aa6a6',4,['lines','shake'],1,'1.7778','fill','',[],'',[30,45,10,10]],
+['গ্লিচ বিট','📺','#111,#7c5cff',4,['glitch','rgb','stat'],0,'0.5625','fill','',[],'',[45,40,30,0]],
+['নির্বাক সিনেমা','🎩','#555,#bbb',2,['flick','dust','frame'],0,'0','fill','',[],'0,0,0',[60,55,50,0]],
+['সিনেমা নাইট','🎬','#0b1f4d,#3a1c71',25,['box','glow'],0,'1.7778','fill','',[],'0,0,0',[20,50,0,15]],
+['গোল্ডেন বার্থডে','🎂','#ffb347,#ff5f6d',18,['glow'],0,'0.5625','blur','শুভ জন্মদিন',['🎂','🎉','⭐'],'255,255,255',[20,30,0,35]],
+['সামার পপ','🌴','#00c9a7,#ffd23f',20,['zoom'],0,'0.5625','fill','সামার ভাইব',['🌴','🔥'],'255,255,255',[15,25,0,30]],
+['লাভ স্টোরি','❤️','#ff5f6d,#7a1c4b',11,['glow'],0,'0.8','blur','আমাদের গল্প',['❤️','❤️'],'0,0,0',[25,40,5,35]],
+['পোলারয়েড','📷','#e8e0d0,#b9a98c',8,['dust'],0,'1','#fff','',[],'',[30,25,10,15]]];
+const spots=[[.14,.14],[.86,.16],[.5,.1]];
+function applyTemplate(t){
+  const [name,,,flt,fx,rec,ratio,bg,title,st,fade,[g,v,sc,l]]=t;
+  pick(flt);
+  Object.keys(effects).forEach((k,i)=>{if(active.has(k)!==fx.includes(k))$('effects').children[i].click()});
+  $('rec').checked=!!rec;$('ratio').value=ratio;$('bg').value=bg==='#fff'?'#fff':bg;
+  $('ratio').onchange();$('title').value=title;$('fade').value=fade;
+  $('grain').value=g;$('vignette').value=v;$('scratch').value=sc;$('leak').value=l;$('strength').value=100;
+  stickers=st.map((e,i)=>({e,x:spots[i%3][0],y:spots[i%3][1]}));
+  $('msg').textContent='টেমপ্লেট: '+name;navigator.vibrate?.(20);
+}
+templates.forEach(t=>{
+  const b=document.createElement('button');
+  b.style.background=`linear-gradient(135deg,${t[2]})`;
+  b.innerHTML=`<span style="font-size:26px">${t[1]}</span>${t[0]}`;
+  b.onclick=()=>{if(clips.length)applyTemplate(t);else $('msg').textContent='আগে ভিডিও দিন।'};
+  $('tpl').append(b);
+});
+$('autotpl').onclick=()=>{
+  if(!clips.length||video.readyState<2){$('msg').textContent='আগে ভিডিও দিন।';return}
+  const c=document.createElement('canvas');c.width=c.height=48;const x=c.getContext('2d');x.drawImage(video,0,0,48,48);
+  const d=x.getImageData(0,0,48,48).data;let lum=0,col=0;
+  for(let i=0;i<d.length;i+=4){lum+=.299*d[i]+.587*d[i+1]+.114*d[i+2];col+=Math.max(d[i],d[i+1],d[i+2])-Math.min(d[i],d[i+1],d[i+2])}
+  lum/=2304;col/=2304;
+  const total=clips.reduce((a,c)=>a+((c.end??video.duration)-(c.start||0)),0),hasMusic=!!$('music').files[0];
+  let n=lum<70?5:col>90?7:col<30?4:hasMusic||clips.length>=4?3:total<12?2:0;
+  if(video.videoHeight>video.videoWidth&&n===5)n=6;
+  applyTemplate(templates[n]);
+  if(hasMusic&&clips.length>1)$('beat').click();
+  $('msg').textContent=`অটো টেমপ্লেট: “${templates[n][0]}”${hasMusic?' + গানের বিটে কাট':''}`;
+};
 $('dice').onclick=()=>{
   pick(Math.floor(Math.random()*presets.length));
   const keys=Object.keys(effects),want=keys[Math.floor(Math.random()*keys.length)];
